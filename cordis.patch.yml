@@ -1,0 +1,20 @@
+# Bundle patch layer for dsh-codex-bridge.
+# Applied when a profile lists this bundle (dsh plugin --profile <name> add .).
+# A patch replaces a row's whole config; rows are addressed by id, later
+# layers win. Reference: docs/user/develop/basic/publish.md in the harness.
+- insert:
+    - id: dsh-codex-bridge
+      name: dsh-codex-bridge
+      config:
+        codexPath: codex            # codex executable: absolute path or PATH lookup
+        defaultSandbox: read-only   # codex sandbox for its shell commands
+        defaultTimeoutMs: 0         # 0 = no lifetime limit on codex sessions
+        maxParallel: 3              # global concurrent codex processes
+        maxSessionsPerSession: 8    # live codex sessions per dsh session
+        maxRetained: 16             # retained (settled) records per dsh session
+        maxPromptChars: 16384       # prompt cap recorded in events/projections (execution gets the full prompt)
+        maxTranscriptChars: 16384   # transcript cap recorded in events/projections
+        maxLoopSteps: 32             # bounded agent-loop window (steps kept in record/projection)
+        maxLoopBytes: 16384       # serialized-byte cap for the loop window (UTF-8)
+        allowedAgents: roots        # who may call call_codex: roots | all
+        killGraceMs: 2000           # SIGTERM -> SIGKILL grace on abort
